@@ -1,0 +1,411 @@
+/* ================================================================
+ * Euro Orbit - Modern Weather App CSS
+ * Contemporary gradient design with clean card layouts
+ * ================================================================ */
+
+:root {
+    /* Primary Colors */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --accent-primary: #667eea;
+    --accent-secondary: #764ba2;
+    --accent-tertiary: #f093fb;
+
+    /* Neutral Colors */
+    --bg-dark: #87ceeb;
+    --bg-darker: #4a9fd8;
+    --bg-light: #b0e0e6;
+    --text-primary: #001a33;
+    --text-secondary: #003d66;
+    --text-muted: #1a5c7a;
+    --border-color: rgba(255, 255, 255, 0.1);
+
+    /* Semantic Colors */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+
+    /* Spacing & Sizing */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+
+    /* Typography */
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ================================================================
+ * Global Styles
+ * ================================================================ */
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ================================================================
+ * Typography
+ * ================================================================ */
+
+h1,
+.section-heading {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #001a33;
+    margin: 3rem 0 1rem;
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+h2,
+.section-subheading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.subsection-heading {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+p {
+    font-size: 1.35rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.powered {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+}
+
+.powered a {
+    font-size: 1.3rem;
+}
+
+.unit-toggle {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.unit-toggle a {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+a {
+    color: #003d7a;
+    font-weight: 600;
+}
+
+a:hover {
+    color: #001a4d;
+    text-decoration: underline;
+}
+
+/* ================================================================
+ * Layout Sections
+ * ================================================================ */
+
+.section-description {
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+.section-divider {
+    text-align: center;
+    margin: 2rem auto;
+    opacity: 0.8;
+}
+
+.section-divider img {
+    width: 90%;
+    max-width: 600px;
+    height: auto;
+}
+
+.subsection-divider {
+    width: 80%;
+    height: 2px;
+    background-image: linear-gradient(to right, transparent, var(--accent-primary), transparent);
+    margin: 2rem auto;
+    border: none;
+}
+
+/* ================================================================
+ * Form Elements
+ * ================================================================ */
+
+#query-form {
+    display: flex;
+    justify-content: center;
+    margin: 2rem auto;
+    width: 100%;
+    max-width: 500px;
+    gap: 1rem;
+}
+
+.form-select {
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.form-select option {
+    font-size: 1.2rem;
+    padding: 0.5rem;
+    color: #001a33;
+}
+
+.form-select optgroup {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #6f42c1;
+    background-color: #ffffff;
+}
+
+.form-select:hover {
+    border-color: var(--accent-primary);
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* ================================================================
+ * Card Components
+ * ================================================================ */
+
+.card {
+    background: linear-gradient(135deg, #0d2847, #051820);
+    border: 2px solid rgba(0, 26, 51, 0.5);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.05);
+    border-color: var(--accent-primary);
+    box-shadow: 0 12px 40px rgba(102, 126, 234, 0.4);
+}
+
+.card-body {
+    background-color: transparent;
+    padding: 0;
+    color: #ffffff;
+}
+
+/* ================================================================
+ * Forecast Block
+ * ================================================================ */
+
+.forecast-block {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    width: 95%;
+    max-width: 1400px;
+    margin: 2rem auto;
+}
+
+.col {
+    margin-bottom: 1rem;
+}
+
+/* ================================================================
+ * Weather Elements
+ * ================================================================ */
+
+.weather-date {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0.5rem 0 1rem;
+    padding: 0.5rem 0;
+}
+
+.weather-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-md);
+    transition: transform 0.3s ease;
+}
+
+.weather-icon:hover {
+    transform: scale(1.15);
+}
+
+.weather-icon-div {
+    text-align: center;
+    margin: 1rem 0 0.8rem;
+}
+
+.weather-description {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0.5rem 0;
+    min-height: 2rem;
+}
+
+.weather-temperatures {
+    font-size: 1.1rem;
+    color: #e0e0e0;
+    margin: 0.3rem 0;
+}
+
+.weather-day-div {
+    margin: 1rem 0 2rem;
+}
+
+/* ================================================================
+ * Weather-Specific Gradients & Emojis
+ * ================================================================ */
+
+.weather-emoji {
+    margin-right: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.card.weather-rain {
+    background: linear-gradient(135deg, #0a1f35, #051820) !important;
+}
+
+.card.weather-cloud {
+    background: linear-gradient(135deg, #0d2847, #051820) !important;
+}
+
+.card.weather-snow {
+    background: linear-gradient(135deg, #0f2a45, #061825) !important;
+}
+
+.card.weather-storm {
+    background: linear-gradient(135deg, #051820, #040f15) !important;
+}
+
+.card.weather-clear {
+    background: linear-gradient(135deg, #0d2847, #051820) !important;
+}
+
+/* ================================================================
+ * Footer
+ * ================================================================ */
+
+footer {
+    background: linear-gradient(180deg, var(--bg-dark), var(--bg-darker));
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    padding: 3rem 1.5rem;
+    margin-top: 4rem;
+}
+
+.copyright-text {
+    color: #001a33;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+}
+
+/* ================================================================
+ * Responsive Design
+ * ================================================================ */
+
+@media (max-width: 768px) {
+    h1,
+    .section-heading {
+        font-size: 2.2rem;
+    }
+
+    h2,
+    .section-subheading {
+        font-size: 1.5rem;
+    }
+
+    #query-form {
+        flex-direction: column;
+        max-width: 100%;
+        width: 90%;
+    }
+
+    .forecast-block {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 1rem;
+        width: 95%;
+    }
+
+    .card {
+        min-height: auto;
+        padding: 1rem;
+    }
+
+    .weather-icon {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1,
+    .section-heading {
+        font-size: 1.8rem;
+    }
+
+    h2,
+    .section-subheading {
+        font-size: 1.2rem;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+
+    .forecast-block {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .section-divider img {
+        width: 95%;
+    }
+}

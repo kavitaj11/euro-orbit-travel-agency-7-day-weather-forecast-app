@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EuroOrbit – 7-Day Weather Forecast</title>
+
+  <!-- Chart.js for temperature trend graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="master.css">
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <video autoplay muted loop playsinline>
+      <source src="https://cdn.coverr.co/videos/coverr-cloudscape-3848/1080p.mp4" type="video/mp4">
+    </video>
+    EuroOrbit Weather
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <h2>7-Day Weather Forecast</h2>
+
+    <!-- Dropdown populated from CSV -->
+    <select id="citySelect">
+      <option selected value="">-- Select a City --</option>
+    </select>
+
+    <button id="forecastBtn">Show Forecast</button>
+    <div id="status" class="status"></div>
+
+    <!-- Temperature Chart -->
+    <canvas id="tempChart"></canvas>
+
+    <!-- Forecast Cards -->
+    <div id="forecast" class="forecast-grid"></div>
+
+    <!-- Weather Recommendations -->
+    <div id="recommendations" style="display:none"></div>
+
+    <!-- Booking Panel -->
+    <div class="booking-panel">
+      <h3>Book Your Trip</h3>
+      <select id="bookingDestination">
+        <option selected value="">Choose Destination</option>
+      </select>
+
+      <div class="booking-row">
+        <input type="date" id="startDate" />
+        <input type="date" id="endDate" />
+      </div>
+
+      <select id="travellers">
+        <option>1 Traveler</option>
+        <option>2 Travelers</option>
+        <option>3 Travelers</option>
+        <option>4 Travelers</option>
+      </select>
+
+      <button class="booking-btn" id="bookingBtn">Search Deals</button>
+      <div class="booking-note" id="bookingNote"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>© 2025 EuroOrbit – Travel Beyond Borders</footer>
+
+  <!-- MAIN JS -->
+  <script src="main.js"></script>
+</body>
+</html>
